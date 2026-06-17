@@ -1,0 +1,492 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+font-family: "Segoe UI", sans-serif;
+background: linear-gradient(135deg, #ffeef2, #fff7f9);
+color: #4a3b40;
+overflow: hidden;
+}
+
+/* ---------- ОСНОВНЫЕ СЛАЙДЫ ---------- */
+
+.page {
+display: none;
+min-height: 100vh;
+padding: 40px 20px 120px;
+text-align: center;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+animation: fadeIn 0.6s ease;
+}
+
+.page.active {
+display: flex;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(15px);
+}
+
+
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+}
+
+h1 {
+color: #d1496a;
+font-size: 2.4rem;
+margin-bottom: 15px;
+}
+
+h2 {
+color: #d1496a;
+margin-bottom: 25px;
+}
+
+.subtitle {
+margin-bottom: 25px;
+color: #7d6870;
+}
+
+.bottom-text {
+margin-top: 25px;
+max-width: 500px;
+color: #7d6870;
+}
+
+/* ---------- НАВИГАЦИЯ ---------- */
+
+.navigation {
+position: fixed;
+bottom: 20px;
+left: 50%;
+transform: translateX(-50%);
+
+
+display: flex;
+align-items: center;
+gap: 15px;
+
+background: white;
+padding: 12px 18px;
+border-radius: 50px;
+
+box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+z-index: 999;
+
+
+}
+
+#slide-indicator {
+min-width: 60px;
+font-weight: bold;
+}
+
+button {
+border: none;
+background: #d1496a;
+color: white;
+padding: 12px 22px;
+border-radius: 50px;
+cursor: pointer;
+font-weight: bold;
+transition: .3s;
+}
+
+button:hover {
+transform: translateY(-3px);
+}
+
+button:active {
+transform: scale(.95);
+}
+
+/* ---------- СЧЁТЧИК ---------- */
+
+.counter-container {
+margin: 25px 0;
+}
+
+.counter-grid {
+display: flex;
+gap: 12px;
+margin-top: 15px;
+}
+
+.counter-item {
+background: white;
+padding: 15px;
+border-radius: 15px;
+min-width: 80px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.counter-item span {
+font-size: 1.5rem;
+font-weight: bold;
+color: #d1496a;
+}
+
+.counter-item p {
+font-size: .8rem;
+margin-top: 5px;
+}
+
+/* ---------- ФОТО ---------- */
+
+.slider-container {
+position: relative;
+width: 320px;
+height: 420px;
+
+
+margin: 25px 0;
+border-radius: 20px;
+overflow: hidden;
+
+box-shadow: 0 10px 30px rgba(0,0,0,.15);
+
+
+}
+
+.slide-photo {
+width: 100%;
+height: 100%;
+object-fit: cover;
+
+
+position: absolute;
+top: 0;
+left: 0;
+
+opacity: 0;
+transition: .4s;
+
+
+}
+
+.active-photo {
+opacity: 1;
+}
+
+.photo-btn {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+
+
+width: 45px;
+height: 45px;
+
+padding: 0;
+
+border-radius: 50%;
+
+
+}
+
+#photo-prev {
+left: 10px;
+}
+
+#photo-next {
+right: 10px;
+}
+
+/* ---------- ЧАТ ---------- */
+
+.chat {
+width: 100%;
+max-width: 500px;
+}
+
+.msg {
+max-width: 75%;
+padding: 12px 15px;
+border-radius: 18px;
+margin: 10px 0;
+}
+
+.her {
+background: white;
+margin-right: auto;
+}
+
+.me {
+background: #d1496a;
+color: white;
+margin-left: auto;
+}
+
+/* ---------- ТАЙМЛАЙН ---------- */
+
+.timeline {
+width: 100%;
+max-width: 500px;
+}
+
+.timeline-item {
+margin-bottom: 15px;
+}
+
+.timeline-btn {
+width: 100%;
+}
+
+.timeline-text {
+display: none;
+
+
+margin-top: 10px;
+
+background: white;
+padding: 15px;
+border-radius: 15px;
+
+
+}
+
+/* ---------- КАРТОЧКИ ---------- */
+
+.cards {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.memory-card {
+width: 220px;
+
+
+background: white;
+
+padding: 20px;
+
+border-radius: 20px;
+
+box-shadow: 0 8px 20px rgba(0,0,0,.08);
+
+transition: .3s;
+
+
+}
+
+.memory-card:hover {
+transform: translateY(-8px);
+}
+
+/* ---------- ПРОГРЕСС ---------- */
+
+.progress {
+width: 350px;
+height: 30px;
+
+
+background: white;
+
+border-radius: 30px;
+
+overflow: hidden;
+
+margin-bottom: 20px;
+
+
+}
+
+#love-bar {
+width: 0;
+height: 100%;
+
+
+background: linear-gradient(
+    90deg,
+    #ff5f8f,
+    #d1496a
+);
+
+transition: 3s;
+
+
+}
+
+#happiness-result {
+margin-top: 20px;
+color: #d1496a;
+font-size: 2rem;
+}
+
+/* ---------- ПЕРЕВОРАЧИВАЮЩИЕСЯ КАРТОЧКИ ---------- */
+
+.flip-container {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.flip-card {
+width: 220px;
+height: 220px;
+
+
+position: relative;
+
+transform-style: preserve-3d;
+
+transition: .8s;
+
+cursor: pointer;
+
+
+}
+
+.flip-card.flipped {
+transform: rotateY(180deg);
+}
+
+.front,
+.back {
+position: absolute;
+
+
+width: 100%;
+height: 100%;
+
+border-radius: 20px;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+padding: 20px;
+
+text-align: center;
+
+backface-visibility: hidden;
+
+box-shadow: 0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.front {
+background: white;
+}
+
+.back {
+background: #d1496a;
+color: white;
+transform: rotateY(180deg);
+}
+
+/* ---------- МЕМЫ ---------- */
+
+#meme-text {
+max-width: 600px;
+margin-bottom: 20px;
+font-size: 1.2rem;
+min-height: 80px;
+}
+
+/* ---------- ПЕЧАТАЮЩИЙСЯ ТЕКСТ ---------- */
+
+#typing-text {
+max-width: 700px;
+
+
+line-height: 1.8;
+
+font-size: 1.3rem;
+
+min-height: 180px;
+
+
+}
+
+/* ---------- СЕРДЦЕ ---------- */
+
+#forever-heart {
+font-size: 120px;
+cursor: pointer;
+transition: .4s;
+}
+
+#forever-heart:hover {
+transform: scale(1.15);
+}
+
+/* ---------- ФИНАЛ ---------- */
+
+#final-message {
+margin-top: 30px;
+font-size: 1.5rem;
+color: #d1496a;
+}
+
+/* ---------- СЕРДЕЧКИ ---------- */
+
+.floating-heart {
+position: fixed;
+bottom: -50px;
+font-size: 24px;
+animation: floatHeart 5s linear forwards;
+}
+
+@keyframes floatHeart {
+
+
+from {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+to {
+    transform: translateY(-120vh);
+    opacity: 0;
+}
+
+
+}
+
+/* ---------- МОБИЛЬНЫЕ ---------- */
+
+@media(max-width:768px){
+
+
+.counter-grid{
+    flex-wrap: wrap;
+    justify-content:center;
+}
+
+.slider-container{
+    width:280px;
+    height:360px;
+}
+
+.progress{
+    width:280px;
+}
+
+.navigation{
+    width:95%;
+    justify-content:space-between;
+}
+
+.flip-card{
+    width:180px;
+    height:180px;
+}
+
+}
